@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}MalariaDetect AI &mdash; Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>AI-Powered Malaria Detection<br>from Blood Smear Images</h1>
+      <p class="hero-sub">
+        Upload a microscopic blood smear image and get an instant, explainable
+        classification &mdash; <strong>Parasitized</strong> or <strong>Uninfected</strong> &mdash;
+        backed by a deep learning model trained on the NIH Malaria Cell Images dataset.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('upload_page') }}" class="btn btn-primary">Upload Image</a>
+        <a href="{{ url_for('about') }}" class="btn btn-ghost">Learn About Malaria</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="cell-orb">
+        <span>🩸</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container features-section">
+  <h2 class="section-title">How It Works</h2>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">📤</div>
+      <h3>1. Upload</h3>
+      <p>Drag &amp; drop or select a blood smear cell image (PNG, JPG, TIFF, BMP).</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>2. Analyze</h3>
+      <p>An EfficientNet-B3 model, fine-tuned on labelled cell images, classifies the sample.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔥</div>
+      <h3>3. Explain</h3>
+      <p>Grad-CAM produces a heatmap overlay showing which regions drove the decision.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📄</div>
+      <h3>4. Report</h3>
+      <p>Download a shareable PDF report with the prediction, confidence and heatmap.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

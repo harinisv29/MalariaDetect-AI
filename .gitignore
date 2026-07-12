@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dataset (too large for version control)
+data/cell_images/
+data/splits/
+
+# Trained model artifacts
+saved_models/*.pth
+saved_models/training_history.json
+saved_models_backup_*/
+
+# Runtime-generated content
+static/uploads/*
+static/gradcam/*
+static/reports/*
+static/results/plots/*
+!static/uploads/.gitkeep
+!static/gradcam/.gitkeep
+!static/reports/.gitkeep
+!static/results/plots/.gitkeep
+
+logs/*.log
+logs/*.log.*

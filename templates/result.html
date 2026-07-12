@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result &mdash; MalariaDetect AI{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <h1 class="page-title">Prediction Result</h1>
+
+  <div class="result-card {{ 'result-positive' if result.prediction == 'Parasitized' else 'result-negative' }}">
+    <div class="result-header">
+      <div>
+        <span class="result-label">Prediction</span>
+        <h2 class="result-value">{{ result.prediction }}</h2>
+      </div>
+      <div class="result-confidence-ring" data-confidence="{{ result.confidence }}">
+        <span class="confidence-number">{{ result.confidence }}%</span>
+        <span class="confidence-caption">Confidence</span>
+      </div>
+    </div>
+
+    <div class="result-meta-grid">
+      <div class="meta-tile">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">{{ result.status }}</span>
+      </div>
+      <div class="meta-tile">
+        <span class="meta-label">Risk Level</span>
+        <span class="meta-value risk-{{ result.risk_level|lower|replace(' ', '-') }}">{{ result.risk_level }}</span>
+      </div>
+      <div class="meta-tile">
+        <span class="meta-label">Prediction Time</span>
+        <span class="meta-value">{{ result.prediction_time }}</span>
+      </div>
+    </div>
+
+    {% if result.is_uncertain %}
+    <div class="uncertain-banner">
+      ⚠️ Confidence is below the recommended threshold &mdash; consider manual review by a specialist.
+    </div>
+    {% endif %}
+
+    <div class="prob-bars">
+      {% for label, value in result.probabilities.items() %}
+      <div class="prob-row">
+        <span class="prob-label">{{ label }}</span>
+        <div class="prob-track"><div class="prob-fill" style="width: {{ value }}%"></div></div>
+        <span class="prob-value">{{ value }}%</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <h2 class="section-title">Explainability &mdash; Grad-CAM</h2>
+  <div class="images-grid">
+    <figure class="image-card">
+      <img src="{{ url_for('static', filename=result.original_url) }}" alt="Original blood smear image">
+      <figcaption>Original Image</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="{{ url_for('static', filename=result.heatmap_url) }}" alt="Grad-CAM heatmap">
+      <figcaption>Grad-CAM Heatmap</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="{{ url_for('static', filename=result.overlay_url) }}" alt="Grad-CAM overlay">
+      <figcaption>Overlay Image</figcaption>
+    </figure>
+  </div>
+
+  <div class="result-actions">
+    <a href="{{ url_for('download_report', result_id=result.result_id) }}" class="btn btn-primary">⬇ Download PDF Report</a>
+    <a href="{{ url_for('upload_page') }}" class="btn btn-ghost">Analyze Another Image</a>
+  </div>
+
+  <div class="disclaimer-box">
+    <strong>Disclaimer:</strong> {{ disclaimer }}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/result.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}About Malaria &mdash; MalariaDetect AI{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <h1 class="page-title">About Malaria</h1>
+
+  <div class="prose-grid">
+    <article class="prose-card">
+      <h2>What is Malaria?</h2>
+      <p>
+        Malaria is a life-threatening disease caused by <em>Plasmodium</em> parasites,
+        transmitted to humans through the bites of infected female <em>Anopheles</em>
+        mosquitoes. It remains one of the most significant infectious diseases in
+        tropical and subtropical regions.
+      </p>
+    </article>
+
+    <article class="prose-card">
+      <h2>Symptoms</h2>
+      <ul class="bullet-list">
+        <li>Fever, chills and sweating</li>
+        <li>Headache and muscle aches</li>
+        <li>Fatigue and nausea</li>
+        <li>In severe cases: anemia, respiratory distress, organ failure</li>
+      </ul>
+    </article>
+
+    <article class="prose-card">
+      <h2>Diagnosis via Blood Smear Microscopy</h2>
+      <p>
+        The gold-standard diagnostic method involves examining a stained blood
+        smear under a microscope for the presence of parasites inside red blood
+        cells. This is labour-intensive and requires skilled microscopists &mdash;
+        motivating automated, AI-assisted screening tools like this one.
+      </p>
+    </article>
+
+    <article class="prose-card">
+      <h2>Why AI-Assisted Screening?</h2>
+      <p>
+        Convolutional neural networks can learn to recognize the subtle visual
+        signatures of parasitized cells &mdash; ring stages, trophozoites and
+        schizonts &mdash; from thousands of labelled examples. Coupled with
+        Grad-CAM explainability, the model highlights exactly which regions of
+        a cell influenced its decision, helping build trust and supporting
+        (not replacing) expert review.
+      </p>
+    </article>
+  </div>
+
+  <div class="disclaimer-box">
+    <strong>Disclaimer:</strong> {{ 'This AI model is intended only as a decision-support tool and should not replace professional medical diagnosis.' }}
+  </div>
+</section>
+{% endblock %}

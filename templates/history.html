@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}History &mdash; MalariaDetect AI{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <h1 class="page-title">Prediction History</h1>
+  <p class="page-subtitle">Recent predictions made in this browser session.</p>
+
+  {% if results %}
+  <div class="history-grid">
+    {% for r in results %}
+    <a class="history-card {{ 'result-positive' if r.prediction == 'Parasitized' else 'result-negative' }}" href="{{ url_for('result_page', result_id=r.result_id) }}">
+      <img src="{{ url_for('static', filename=r.original_url) }}" alt="thumbnail">
+      <div class="history-card-body">
+        <span class="history-prediction">{{ r.prediction }}</span>
+        <span class="history-confidence">{{ r.confidence }}% confidence</span>
+        <span class="history-time">{{ r.prediction_time }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-note">No predictions yet. <a href="{{ url_for('upload_page') }}">Upload an image</a> to get started.</p>
+  {% endif %}
+</section>
+{% endblock %}

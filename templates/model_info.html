@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Model Information &mdash; MalariaDetect AI{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <h1 class="page-title">Model Information</h1>
+
+  <div class="prose-grid">
+    <article class="prose-card">
+      <h2>Architecture</h2>
+      <ul class="bullet-list">
+        <li>Backbone: <strong>EfficientNet-B3</strong> (ImageNet pretrained)</li>
+        <li>Head: Dropout &rarr; Linear &rarr; 2 output classes</li>
+        <li>Input size: 224 &times; 224 RGB</li>
+        <li>Framework: PyTorch / Torchvision</li>
+      </ul>
+    </article>
+    <article class="prose-card">
+      <h2>Training Setup</h2>
+      <ul class="bullet-list">
+        <li>Loss: CrossEntropyLoss</li>
+        <li>Optimizer: AdamW (lr = 1e-4)</li>
+        <li>Scheduler: ReduceLROnPlateau</li>
+        <li>Two-stage transfer learning: frozen backbone &rarr; full fine-tune</li>
+        <li>Early stopping + best-model checkpointing</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2 class="section-title">Test-Set Metrics</h2>
+  {% if metrics %}
+  <div class="stats-grid">
+    <div class="stat-tile"><span class="stat-value">{{ "%.2f"|format(metrics.accuracy * 100) }}%</span><span class="stat-label">Accuracy</span></div>
+    <div class="stat-tile"><span class="stat-value">{{ "%.2f"|format(metrics.precision * 100) }}%</span><span class="stat-label">Precision</span></div>
+    <div class="stat-tile"><span class="stat-value">{{ "%.2f"|format(metrics.recall * 100) }}%</span><span class="stat-label">Recall</span></div>
+    <div class="stat-tile"><span class="stat-value">{{ "%.2f"|format(metrics.f1_score * 100) }}%</span><span class="stat-label">F1 Score</span></div>
+    <div class="stat-tile"><span class="stat-value">{{ "%.3f"|format(metrics.roc_auc) }}</span><span class="stat-label">ROC-AUC</span></div>
+  </div>
+  {% else %}
+  <p class="empty-note">No evaluation metrics found yet. Run <code>python -m training.train</code> to train the model and generate test-set metrics.</p>
+  {% endif %}
+
+  <h2 class="section-title">Training Curves &amp; Diagnostics</h2>
+  <div class="images-grid">
+    <figure class="image-card">
+      <img src="{{ url_for('static', filename='results/plots/accuracy_curve.png') }}" alt="Accuracy curve" onerror="this.closest('figure').classList.add('img-missing')">
+      <figcaption>Accuracy Curve</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="{{ url_for('static', filename='results/plots/loss_curve.png') }}" alt="Loss curve" onerror="this.closest('figure').classList.add('img-missing')">
+      <figcaption>Loss Curve</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="{{ url_for('static', filename='results/plots/confusion_matrix.png') }}" alt="Confusion matrix" onerror="this.closest('figure').classList.add('img-missing')">
+      <figcaption>Confusion Matrix</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="{{ url_for('static', filename='results/plots/roc_curve.png') }}" alt="ROC curve" onerror="this.closest('figure').classList.add('img-missing')">
+      <figcaption>ROC Curve</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

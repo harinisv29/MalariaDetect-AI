@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Error &mdash; MalariaDetect AI{% endblock %}
+{% block content %}
+<section class="container page-section error-section">
+  <h1 class="page-title">Something went wrong</h1>
+  <p class="page-subtitle">{{ message }}</p>
+  <a href="{{ url_for('home') }}" class="btn btn-primary">Return Home</a>
+</section>
+{% endblock %}

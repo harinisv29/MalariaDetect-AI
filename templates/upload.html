@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Upload Image &mdash; MalariaDetect AI{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <h1 class="page-title">Upload a Blood Smear Image</h1>
+  <p class="page-subtitle">Drag &amp; drop a cell image below, or click to browse. Supported formats: PNG, JPG, JPEG, BMP, TIFF (max 8&nbsp;MB).</p>
+
+  <div class="upload-layout">
+    <div class="upload-panel">
+      <form id="uploadForm">
+        <div id="dropzone" class="dropzone">
+          <input type="file" id="fileInput" name="image" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" hidden>
+          <div id="dropzoneContent" class="dropzone-content">
+            <div class="dropzone-icon">📤</div>
+            <p class="dropzone-title">Drop image here or <span class="link-text">browse</span></p>
+            <p class="dropzone-hint">A single blood cell image works best</p>
+          </div>
+          <div id="previewContent" class="preview-content hidden">
+            <img id="previewImage" src="" alt="Preview">
+            <button type="button" id="removeImageBtn" class="btn btn-ghost btn-small">Remove</button>
+          </div>
+        </div>
+
+        <div id="errorBox" class="error-box hidden"></div>
+
+        <button type="submit" id="analyzeBtn" class="btn btn-primary btn-block" disabled>
+          Analyze Image
+        </button>
+      </form>
+
+      <div id="loadingBox" class="loading-box hidden">
+        <div class="spinner"></div>
+        <p>Analyzing blood smear&hellip; running model &amp; generating Grad-CAM heatmap</p>
+      </div>
+    </div>
+
+    <div class="upload-info-panel">
+      <h3>Tips for best results</h3>
+      <ul class="bullet-list">
+        <li>Use a single-cell crop, similar to the NIH Malaria Cell Images dataset.</li>
+        <li>Ensure the image is in focus and well-lit.</li>
+        <li>Avoid heavily compressed or watermarked images.</li>
+      </ul>
+      <h3>What happens next?</h3>
+      <p>Your image is classified as <strong>Parasitized</strong> or <strong>Uninfected</strong>,
+      with a confidence score and a Grad-CAM heatmap explaining the decision.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}
